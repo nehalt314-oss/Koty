@@ -1,1 +1,280 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our New Year 2027 ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #500d20;
+  color: #fff;
+  font-family: Tahoma, Arial, sans-serif;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 22px 15px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+#cover img {
+  width: 100%;
+  max-width: 600px;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+#countdown h1 {
+  color: #ffe2bd;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+#timer {
+  direction: ltr;
+  font-size: clamp(25px, 7vw, 43px);
+  font-weight: bold;
+  color: #ffe2bd;
+  line-height: 1.8;
+}
+
+#letter img,
+#password img {
+  width: 100%;
+  max-width: 650px;
+  max-height: 68vh;
+  object-fit: contain;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  margin-top: 20px;
+  background: #f5d6bd;
+  color: #68142b;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input {
+  width: 230px;
+  max-width: 85%;
+  padding: 14px;
+  margin-top: 18px;
+  border: 2px solid #e8c4a9;
+  border-radius: 25px;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 5px;
+  outline: none;
+  background: #fffaf5;
+  color: #68142b;
+}
+
+#password p {
+  color: #ffe2bd;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 12px 0 0;
+}
+
+#error {
+  color: #ffb0a8;
+  font-weight: bold;
+  font-size: 20px;
+  min-height: 30px;
+  margin-top: 12px;
+}
+
+#videoScreen video {
+  width: 100%;
+  max-width: 850px;
+  max-height: 85vh;
+  border-radius: 14px;
+  background: #000;
+}
+
+.small {
+  color: #f8d9c6;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="M.mp3" loop></audio>
+
+<!-- غلاف البداية -->
+<section id="cover" class="screen active">
+  <img src="file_0000000095ec8210a387b5fdc7344ffb.png"
+       alt="غلاف رأس السنة 2027">
+</section>
+
+<!-- العد التنازلي -->
+<section id="countdown" class="screen">
+  <h1>Happy New Year 2027 ❤️</h1>
+  <p>فاضل شوية وتبدأ مفاجأتك يا حبيبي 🦕</p>
+  <div id="timer">00 : 00 : 00 : 00</div>
+  <p class="small">استنى اللحظة الحلوة ❤️</p>
+</section>
+
+<!-- الجواب -->
+<section id="letter" class="screen">
+  <img src="file_0000000077b88210bf711b83134f22bf.png"
+       alt="جواب رأس السنة">
+  <button onclick="showScreen('password')">
+    كمّل المفاجأة ❤️
+  </button>
+</section>
+
+<!-- الباسورد -->
+<section id="password" class="screen">
+  <img src="file_000000000d048210a00d41dbf110da0f.png"
+       alt="شاشة الباسورد">
+
+  <input
+    id="pass"
+    type="password"
+    inputmode="numeric"
+    maxlength="6"
+    placeholder="Password"
+    autocomplete="off"
+  >
+
+  <button onclick="checkPassword()">افتح المفاجأة ❤️</button>
+
+  <div id="error"></div>
+
+  <p>السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕</p>
+</section>
+
+<!-- الفيديو: آخر خطوة -->
+<section id="videoScreen" class="screen">
+  <video id="finalVideo" controls playsinline>
+    <source src="VID_20261220233054.mp4" type="video/mp4">
+    المتصفح لا يدعم تشغيل الفيديو.
+  </video>
+</section>
+
+<script>
+const targetDate = new Date("2027-01-01T00:00:00+02:00").getTime();
+
+const music = document.getElementById("music");
+const timer = document.getElementById("timer");
+const passwordInput = document.getElementById("pass");
+const errorMessage = document.getElementById("error");
+const finalVideo = document.getElementById("finalVideo");
+
+let countdownInterval;
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+function startMusic() {
+  music.play().catch(() => {
+    // بعض المتصفحات تمنع التشغيل التلقائي.
+    // سيُعاد تشغيل الأغنية بعد أول تفاعل من الزائر.
+  });
+}
+
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchstart", startMusic, { once: true });
+
+function updateCountdown() {
+  const now = Date.now();
+  const difference = targetDate - now;
+
+  if (difference <= 0) {
+    clearInterval(countdownInterval);
+    timer.textContent = "2027 ❤️";
+    showScreen("letter");
+    return;
+  }
+
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((difference / (1000 * 60)) % 60);
+  const seconds = Math.floor((difference / 1000) % 60);
+
+  timer.textContent =
+    `${days} يوم : ${String(hours).padStart(2, "0")} : ` +
+    `${String(minutes).padStart(2, "0")} : ` +
+    `${String(seconds).padStart(2, "0")}`;
+}
+
+function beginCountdown() {
+  if (Date.now() >= targetDate) {
+    showScreen("letter");
+    return;
+  }
+
+  showScreen("countdown");
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function checkPassword() {
+  const enteredPassword = passwordInput.value.trim();
+
+  if (enteredPassword === "172023") {
+    errorMessage.textContent = "";
+    showScreen("videoScreen");
+
+    finalVideo.currentTime = 0;
+    finalVideo.play().catch(() => {
+      // لو التشغيل التلقائي مرفوض، اضغطي على الفيديو لتشغيله.
+    });
+  } else {
+    errorMessage.textContent = "يززززباله 😡";
+    passwordInput.value = "";
+    passwordInput.focus();
+  }
+}
+
+passwordInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkPassword();
+  }
+});
+
+// الغلاف يظهر 3 ثوانٍ ثم يبدأ العد التنازلي
+startMusic();
+
+setTimeout(() => {
+  beginCountdown();
+}, 3000);
+</script>
+
+</body>
+</html>
+
