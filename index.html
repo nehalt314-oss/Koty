@@ -39,27 +39,6 @@ img {
   border-radius: 12px;
 }
 
-#cover img {
-  width: 100%;
-  max-width: 600px;
-  max-height: 75vh;
-  object-fit: contain;
-}
-
-#countdown h1 {
-  color: #ffe2bd;
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-#timer {
-  direction: ltr;
-  font-size: clamp(25px, 7vw, 43px);
-  font-weight: bold;
-  color: #ffe2bd;
-  line-height: 1.8;
-}
-
 #letter img,
 #password img {
   width: 100%;
@@ -117,11 +96,6 @@ input {
   border-radius: 14px;
   background: #000;
 }
-
-.small {
-  color: #f8d9c6;
-  margin-top: 12px;
-}
 </style>
 </head>
 
@@ -129,24 +103,11 @@ input {
 
 <audio id="music" src="M.mp3" loop></audio>
 
-<!-- غلاف البداية -->
-<section id="cover" class="screen active">
-  <img src="file_0000000095ec8210a387b5fdc7344ffb.png"
-       alt="غلاف رأس السنة 2027">
-</section>
-
-<!-- العد التنازلي -->
-<section id="countdown" class="screen">
-  <h1>Happy New Year 2027 ❤️</h1>
-  <p>فاضل شوية وتبدأ مفاجأتك يا حبيبي 🦕</p>
-  <div id="timer">00 : 00 : 00 : 00</div>
-  <p class="small">استنى اللحظة الحلوة ❤️</p>
-</section>
-
-<!-- الجواب -->
-<section id="letter" class="screen">
+<!-- الجواب: بداية المعاينة -->
+<section id="letter" class="screen active">
   <img src="file_0000000077b88210bf711b83134f22bf.png"
        alt="جواب رأس السنة">
+
   <button onclick="showScreen('password')">
     كمّل المفاجأة ❤️
   </button>
@@ -173,7 +134,7 @@ input {
   <p>السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕</p>
 </section>
 
-<!-- الفيديو: آخر خطوة -->
+<!-- الفيديو -->
 <section id="videoScreen" class="screen">
   <video id="finalVideo" controls playsinline>
     <source src="VID_20261220233054.mp4" type="video/mp4">
@@ -182,15 +143,10 @@ input {
 </section>
 
 <script>
-const targetDate = new Date("2027-01-01T00:00:00+02:00").getTime();
-
 const music = document.getElementById("music");
-const timer = document.getElementById("timer");
 const passwordInput = document.getElementById("pass");
 const errorMessage = document.getElementById("error");
 const finalVideo = document.getElementById("finalVideo");
-
-let countdownInterval;
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(screen => {
@@ -201,47 +157,11 @@ function showScreen(id) {
 }
 
 function startMusic() {
-  music.play().catch(() => {
-    // بعض المتصفحات تمنع التشغيل التلقائي.
-    // سيُعاد تشغيل الأغنية بعد أول تفاعل من الزائر.
-  });
+  music.play().catch(() => {});
 }
 
 document.addEventListener("click", startMusic, { once: true });
 document.addEventListener("touchstart", startMusic, { once: true });
-
-function updateCountdown() {
-  const now = Date.now();
-  const difference = targetDate - now;
-
-  if (difference <= 0) {
-    clearInterval(countdownInterval);
-    timer.textContent = "2027 ❤️";
-    showScreen("letter");
-    return;
-  }
-
-  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((difference / (1000 * 60)) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
-
-  timer.textContent =
-    `${days} يوم : ${String(hours).padStart(2, "0")} : ` +
-    `${String(minutes).padStart(2, "0")} : ` +
-    `${String(seconds).padStart(2, "0")}`;
-}
-
-function beginCountdown() {
-  if (Date.now() >= targetDate) {
-    showScreen("letter");
-    return;
-  }
-
-  showScreen("countdown");
-  updateCountdown();
-  countdownInterval = setInterval(updateCountdown, 1000);
-}
 
 function checkPassword() {
   const enteredPassword = passwordInput.value.trim();
@@ -251,9 +171,7 @@ function checkPassword() {
     showScreen("videoScreen");
 
     finalVideo.currentTime = 0;
-    finalVideo.play().catch(() => {
-      // لو التشغيل التلقائي مرفوض، اضغطي على الفيديو لتشغيله.
-    });
+    finalVideo.play().catch(() => {});
   } else {
     errorMessage.textContent = "يززززباله 😡";
     passwordInput.value = "";
@@ -266,15 +184,7 @@ passwordInput.addEventListener("keydown", function(event) {
     checkPassword();
   }
 });
-
-// الغلاف يظهر 3 ثوانٍ ثم يبدأ العد التنازلي
-startMusic();
-
-setTimeout(() => {
-  beginCountdown();
-}, 3000);
 </script>
 
 </body>
 </html>
-
