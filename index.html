@@ -7,7 +7,9 @@
 <title>Our New Year 2027 ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -27,8 +29,11 @@ body {
   flex-direction: column;
 }
 
-.screen.active { display: flex; }
+.screen.active {
+  display: flex;
+}
 
+/* شاشة الهدية الافتتاحية */
 #intro {
   background: #fff9f8;
   color: #790d2c;
@@ -130,7 +135,8 @@ body {
   animation: bowMove 2s ease-in-out infinite alternate;
 }
 
-.bow::before, .bow::after {
+.bow::before,
+.bow::after {
   content: "";
   position: absolute;
   width: 43px;
@@ -216,6 +222,7 @@ body {
   animation: titleIn 2s ease both;
 }
 
+/* العداد */
 #countdown {
   background: radial-gradient(circle at top, #84243e, #500d20 65%, #300713);
   position: relative;
@@ -287,6 +294,7 @@ body {
   font-size: 14px;
 }
 
+/* الصور والباسورد */
 img {
   max-width: 100%;
   height: auto;
@@ -354,10 +362,11 @@ input {
 
 <body>
 
+<!-- الأغنية -->
 <audio id="music" loop preload="auto">
-  <source src="SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
+  <source src="SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
 </audio>
-  
+
 <!-- شاشة الهدية المتحركة -->
 <section id="intro" class="screen active">
 
@@ -497,12 +506,16 @@ function showScreen(id) {
   document.getElementById(id).classList.add("active");
 }
 
+/* تشغيل الأغنية */
 function startMusic() {
   if (music.paused) {
-    music.play().catch(() => {});
+    music.play().catch(error => {
+      console.log("Music could not play:", error);
+    });
   }
 }
 
+/* محاولة التشغيل مع أول تفاعل */
 document.addEventListener("click", startMusic, { once: true });
 document.addEventListener("touchstart", startMusic, { once: true });
 
@@ -601,4 +614,3 @@ countdownInterval = setInterval(updateCountdown, 1000);
 
 </body>
 </html>
-
