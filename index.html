@@ -7,7 +7,9 @@
 <title>Our New Year 2027 ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -27,7 +29,9 @@ body {
   flex-direction: column;
 }
 
-.screen.active { display: flex; }
+.screen.active {
+  display: flex;
+}
 
 img {
   max-width: 100%;
@@ -35,7 +39,8 @@ img {
   border-radius: 12px;
 }
 
-#letter img, #password img {
+#letter img,
+#password img {
   width: 100%;
   max-width: 650px;
   max-height: 68vh;
@@ -101,11 +106,12 @@ input {
   <source src="https://raw.githubusercontent.com/nehalt314-oss/koty/023464f5fa13ec951d156690444dc276d04aba50/SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
 </audio>
 
-<!-- الجواب: أول شاشة -->
+<!-- أول شاشة: الجواب -->
 <section id="letter" class="screen active">
 
-  <img src="file_0000000077b88210bf711b83134f22bf.png"
-       alt="جواب رأس السنة">
+  <img
+    src="file_0000000077b88210bf711b83134f22bf.png"
+    alt="جواب رأس السنة">
 
   <button onclick="showScreen('password')">
     كمّل المفاجأة ❤️
@@ -113,28 +119,34 @@ input {
 
 </section>
 
-<!-- الباسورد -->
+<!-- شاشة الباسورد -->
 <section id="password" class="screen">
 
-  <img src="file_000000000d048210a00d41dbf110da0f.png"
-       alt="شاشة الباسورد">
+  <img
+    src="file_000000000d048210a00d41dbf110da0f.png"
+    alt="شاشة الباسورد">
 
-  <input id="pass"
+  <input
+    id="pass"
     type="password"
     inputmode="numeric"
     maxlength="6"
     placeholder="Password"
     autocomplete="off">
 
-  <button onclick="checkPassword()">افتح المفاجأة ❤️</button>
+  <button onclick="checkPassword()">
+    افتح المفاجأة ❤️
+  </button>
 
   <div id="error"></div>
 
-  <p>السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕</p>
+  <p>
+    السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕
+  </p>
 
 </section>
 
-<!-- الفيديو -->
+<!-- شاشة الفيديو -->
 <section id="videoScreen" class="screen">
 
   <video id="finalVideo" controls playsinline>
@@ -153,21 +165,25 @@ const finalVideo = document.getElementById("finalVideo");
 
 /* تغيير الشاشة */
 function showScreen(id) {
+
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
   document.getElementById(id).classList.add("active");
+
 }
 
 /* تشغيل الأغنية */
 function startMusic() {
+
   music.volume = 1;
   music.muted = false;
 
   if (music.paused) {
     music.play().catch(() => {});
   }
+
 }
 
 /* التحقق من الباسورد */
@@ -178,29 +194,37 @@ function checkPassword() {
   if (enteredPassword === "172023") {
 
     errorMessage.textContent = "";
+
     showScreen("videoScreen");
 
     startMusic();
 
     finalVideo.currentTime = 0;
+
     finalVideo.play().catch(() => {});
 
   } else {
 
     errorMessage.textContent = "يززززباله 😡";
+
     passwordInput.value = "";
+
     passwordInput.focus();
 
   }
+
 }
 
+/* الضغط على Enter */
 passwordInput.addEventListener("keydown", function(event) {
+
   if (event.key === "Enter") {
     checkPassword();
   }
+
 });
 
-/* بداية الصفحة */
+/* بداية الصفحة: الجواب مباشرة */
 showScreen("letter");
 
 </script>
