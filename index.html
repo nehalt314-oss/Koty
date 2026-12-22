@@ -7,9 +7,7 @@
 <title>Our New Year 2027 ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -29,11 +27,8 @@ body {
   flex-direction: column;
 }
 
-.screen.active {
-  display: flex;
-}
+.screen.active { display: flex; }
 
-/* شاشة الهدية الافتتاحية */
 #intro {
   background: #fff9f8;
   color: #790d2c;
@@ -222,7 +217,6 @@ body {
   animation: titleIn 2s ease both;
 }
 
-/* العداد */
 #countdown {
   background: radial-gradient(circle at top, #84243e, #500d20 65%, #300713);
   position: relative;
@@ -294,7 +288,6 @@ body {
   font-size: 14px;
 }
 
-/* الصور والباسورد */
 img {
   max-width: 100%;
   height: auto;
@@ -367,7 +360,7 @@ input {
   <source src="https://raw.githubusercontent.com/nehalt314-oss/koty/023464f5fa13ec951d156690444dc276d04aba50/SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
 </audio>
 
-<!-- شاشة الهدية المتحركة -->
+<!-- الهدية -->
 <section id="intro" class="screen active">
 
   <div class="sparkle s1">✦</div>
@@ -414,7 +407,6 @@ input {
     </div>
 
     <div class="timer-box">
-
       <div class="time-unit">
         <strong id="days">00</strong>
         <span>يوم</span>
@@ -434,7 +426,6 @@ input {
         <strong id="seconds">00</strong>
         <span>ثانية</span>
       </div>
-
     </div>
 
     <div class="bottom-text">
@@ -495,7 +486,6 @@ const passwordInput = document.getElementById("pass");
 const errorMessage = document.getElementById("error");
 const finalVideo = document.getElementById("finalVideo");
 
-let introTimer;
 let countdownInterval;
 
 /* تغيير الشاشة */
@@ -509,6 +499,9 @@ function showScreen(id) {
 
 /* تشغيل الأغنية */
 function startMusic() {
+  music.volume = 1;
+  music.muted = false;
+
   if (music.paused) {
     music.play().catch(error => {
       console.log("Music error:", error);
@@ -516,11 +509,8 @@ function startMusic() {
   }
 }
 
-/* تشغيل الموسيقى مع أول ضغطة */
-document.addEventListener("click", startMusic, { once: true });
-
+/* فتح الهدية والانتقال للعداد */
 function goToCountdown() {
-  clearTimeout(introTimer);
   startMusic();
 
   if (Date.now() >= targetDate) {
@@ -604,10 +594,6 @@ if (Date.now() >= targetDate) {
   showScreen("letter");
 } else {
   showScreen("intro");
-
-  introTimer = setTimeout(() => {
-    goToCountdown();
-  }, 5000);
 }
 
 countdownInterval = setInterval(updateCountdown, 1000);
