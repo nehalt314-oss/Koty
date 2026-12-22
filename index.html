@@ -7,9 +7,7 @@
 <title>Our New Year 2027 ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -29,11 +27,8 @@ body {
   flex-direction: column;
 }
 
-.screen.active {
-  display: flex;
-}
+.screen.active { display: flex; }
 
-/* شاشة الهدية الافتتاحية */
 #intro {
   background: #fff9f8;
   color: #790d2c;
@@ -135,8 +130,7 @@ body {
   animation: bowMove 2s ease-in-out infinite alternate;
 }
 
-.bow::before,
-.bow::after {
+.bow::before, .bow::after {
   content: "";
   position: absolute;
   width: 43px;
@@ -222,7 +216,6 @@ body {
   animation: titleIn 2s ease both;
 }
 
-/* العداد */
 #countdown {
   background: radial-gradient(circle at top, #84243e, #500d20 65%, #300713);
   position: relative;
@@ -294,7 +287,6 @@ body {
   font-size: 14px;
 }
 
-/* الصور والباسورد */
 img {
   max-width: 100%;
   height: auto;
@@ -362,8 +354,10 @@ input {
 
 <body>
 
-<audio id="music" src="M.mp3" loop></audio>
-
+<audio id="music" loop preload="auto">
+  <source src="SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
+</audio>
+  
 <!-- شاشة الهدية المتحركة -->
 <section id="intro" class="screen active">
 
@@ -380,15 +374,11 @@ input {
 
   <div class="gift-scene">
     <div class="gift">
-
       <div class="gift-body"></div>
-
       <div class="gift-lid"></div>
-
       <div class="bow">
         <div class="bow-center"></div>
       </div>
-
     </div>
   </div>
 
@@ -398,14 +388,12 @@ input {
   <button class="intro-button" onclick="goToCountdown()">
     Open your gift ❤️
   </button>
-
 </section>
 
 <!-- العداد -->
 <section id="countdown" class="screen">
 
   <div class="count-card">
-
     <div class="heart">❤️</div>
 
     <h1>Happy New Year 2027</h1>
@@ -445,9 +433,7 @@ input {
       <br>
       استنى اللحظة الحلوة...
     </div>
-
   </div>
-
 </section>
 
 <!-- الجواب -->
@@ -459,7 +445,6 @@ input {
   <button onclick="showScreen('password')">
     كمّل المفاجأة ❤️
   </button>
-
 </section>
 
 <!-- الباسورد -->
@@ -480,7 +465,6 @@ input {
   <div id="error"></div>
 
   <p>السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕</p>
-
 </section>
 
 <!-- الفيديو -->
@@ -490,7 +474,6 @@ input {
     <source src="VID_20261220233054.mp4" type="video/mp4">
     المتصفح لا يدعم تشغيل الفيديو.
   </video>
-
 </section>
 
 <script>
@@ -515,7 +498,9 @@ function showScreen(id) {
 }
 
 function startMusic() {
-  music.play().catch(() => {});
+  if (music.paused) {
+    music.play().catch(() => {});
+  }
 }
 
 document.addEventListener("click", startMusic, { once: true });
@@ -523,6 +508,7 @@ document.addEventListener("touchstart", startMusic, { once: true });
 
 function goToCountdown() {
   clearTimeout(introTimer);
+  startMusic();
 
   if (Date.now() >= targetDate) {
     showScreen("letter");
@@ -615,3 +601,4 @@ countdownInterval = setInterval(updateCountdown, 1000);
 
 </body>
 </html>
+
