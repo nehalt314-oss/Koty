@@ -364,7 +364,7 @@ input {
 
 <!-- الأغنية -->
 <audio id="music" loop preload="auto">
-  <source src="SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
+  <source src="https://raw.githubusercontent.com/nehalt314-oss/koty/023464f5fa13ec951d156690444dc276d04aba50/SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
 </audio>
 
 <!-- شاشة الهدية المتحركة -->
@@ -498,6 +498,7 @@ const finalVideo = document.getElementById("finalVideo");
 let introTimer;
 let countdownInterval;
 
+/* تغيير الشاشة */
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
@@ -510,14 +511,13 @@ function showScreen(id) {
 function startMusic() {
   if (music.paused) {
     music.play().catch(error => {
-      console.log("Music could not play:", error);
+      console.log("Music error:", error);
     });
   }
 }
 
-/* محاولة التشغيل مع أول تفاعل */
+/* تشغيل الموسيقى مع أول ضغطة */
 document.addEventListener("click", startMusic, { once: true });
-document.addEventListener("touchstart", startMusic, { once: true });
 
 function goToCountdown() {
   clearTimeout(introTimer);
@@ -531,6 +531,7 @@ function goToCountdown() {
   }
 }
 
+/* تحديث العداد */
 function updateCountdown() {
 
   const difference = targetDate - Date.now();
@@ -570,6 +571,7 @@ function updateCountdown() {
     String(seconds).padStart(2, "0");
 }
 
+/* التحقق من الباسورد */
 function checkPassword() {
 
   const enteredPassword = passwordInput.value.trim();
@@ -597,7 +599,7 @@ passwordInput.addEventListener("keydown", function(event) {
   }
 });
 
-/* بدء المعاينة بالهدية ثم الانتقال للعداد */
+/* بدء الصفحة */
 if (Date.now() >= targetDate) {
   showScreen("letter");
 } else {
