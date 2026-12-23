@@ -7,9 +7,7 @@
 <title>Our New Year 2027 ❤️</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -29,8 +27,292 @@ body {
   flex-direction: column;
 }
 
-.screen.active {
+.screen.active { display: flex; }
+
+#intro {
+  background: #fff9f8;
+  color: #790d2c;
+  overflow: hidden;
+  position: relative;
+}
+
+.intro-title {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(37px, 9vw, 65px);
+  color: #800d2e;
+  margin-bottom: 8px;
+  animation: titleIn 1.3s ease both;
+}
+
+.intro-subtitle {
+  color: #a34b61;
+  font-size: 16px;
+  margin: 5px 0 35px;
+  animation: titleIn 1.7s ease both;
+}
+
+@keyframes titleIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gift-scene {
+  position: relative;
+  width: 280px;
+  height: 280px;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: giftFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.gift {
+  position: relative;
+  width: 225px;
+  height: 185px;
+  margin-top: 55px;
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  width: 225px;
+  height: 145px;
+  background: linear-gradient(110deg, #790b2a, #a20d36, #690820);
+  border-radius: 5px 5px 13px 13px;
+  box-shadow: 0 17px 25px #5c102b35;
+}
+
+.gift-body::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 35px;
+  background: #f2d8c3;
+  left: 95px;
+}
+
+.gift-lid {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: -10px;
+  width: 245px;
+  height: 40px;
+  border-radius: 7px;
+  background: linear-gradient(#b01b43, #780a2b);
+  transform-origin: 15% 100%;
+  animation: openLid 4.5s ease-in-out infinite;
+}
+
+.gift-lid::after {
+  content: "";
+  position: absolute;
+  height: 40px;
+  width: 35px;
+  background: #f2d8c3;
+  left: 105px;
+}
+
+.bow {
+  position: absolute;
+  z-index: 4;
+  top: -30px;
+  left: 72px;
+  width: 80px;
+  height: 55px;
+  animation: bowMove 2s ease-in-out infinite alternate;
+}
+
+.bow::before,
+.bow::after {
+  content: "";
+  position: absolute;
+  width: 43px;
+  height: 30px;
+  border: 7px solid #e9c9ae;
+  border-radius: 50% 50% 10% 50%;
+}
+
+.bow::before {
+  left: -5px;
+  transform: rotate(25deg);
+}
+
+.bow::after {
+  right: -5px;
+  transform: rotate(65deg);
+}
+
+.bow-center {
+  position: absolute;
+  z-index: 5;
+  width: 19px;
+  height: 19px;
+  background: #e9c9ae;
+  border-radius: 50%;
+  top: 17px;
+  left: 30px;
+}
+
+@keyframes openLid {
+  0%, 20% { transform: rotate(0); }
+  45%, 75% { transform: rotate(-28deg) translate(-5px, -22px); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes bowMove {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(8deg); }
+}
+
+.sparkle {
+  position: absolute;
+  color: #d77b96;
+  font-size: 30px;
+  animation: sparkle 1.5s ease-in-out infinite alternate;
+}
+
+.s1 { top: 10px; left: 15px; }
+.s2 { top: 75px; right: 0; animation-delay: .5s; }
+.s3 { bottom: 15px; left: 0; animation-delay: .8s; }
+.s4 { top: 0; right: 30px; animation-delay: 1s; }
+
+@keyframes sparkle {
+  from { opacity: .3; transform: scale(.7) rotate(0); }
+  to { opacity: 1; transform: scale(1.3) rotate(30deg); }
+}
+
+.rose {
+  position: absolute;
+  color: #a20d36;
+  font-size: 28px;
+  animation: petal 4s linear infinite;
+}
+
+.r1 { left: 10%; bottom: 12%; }
+.r2 { right: 12%; bottom: 20%; animation-delay: 1.5s; }
+
+@keyframes petal {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-120px) rotate(180deg); opacity: 0; }
+}
+
+.intro-button {
+  background: #800d2e;
+  color: white;
+  padding: 13px 32px;
+  border-radius: 30px;
+  font-size: 17px;
+  border: none;
+  margin-top: 5px;
+  cursor: pointer;
+  animation: titleIn 2s ease both;
+}
+
+/* صورة البداية */
+#openingPhoto {
+  background: #500d20;
+}
+
+#openingPhoto img {
+  width: 100%;
+  max-width: 650px;
+  max-height: 80vh;
+  object-fit: contain;
+  border: 3px solid #f5d6bd;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(245,214,189,.25);
+  animation: photoIn 1s ease both;
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: scale(.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#countdown {
+  background: radial-gradient(circle at top, #84243e, #500d20 65%, #300713);
+  position: relative;
+  overflow: hidden;
+}
+
+.count-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 18px;
+  border: 1px solid #e8c49e;
+  border-radius: 25px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 30px rgba(0,0,0,.25);
+}
+
+.heart {
+  font-size: 35px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+#countdown h1 {
+  color: #ffe2bd;
+  font-size: clamp(27px, 7vw, 36px);
+}
+
+.message {
+  color: #f9dfd0;
+  font-size: 17px;
+  line-height: 2;
+  margin: 20px 0 25px;
+}
+
+.timer-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time-unit {
+  background: rgba(245,214,189,.12);
+  border: 1px solid rgba(245,214,189,.5);
+  border-radius: 14px;
+  padding: 14px 3px;
+}
+
+.time-unit strong {
+  display: block;
+  color: #ffe2bd;
+  font-size: clamp(23px, 6vw, 34px);
+  direction: ltr;
+}
+
+.time-unit span {
+  display: block;
+  color: #f8d9c6;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.bottom-text {
+  color: #f5d6bd;
+  margin-top: 25px;
+  font-size: 14px;
 }
 
 img {
@@ -39,8 +321,7 @@ img {
   border-radius: 12px;
 }
 
-#letter img,
-#password img {
+#letter img, #password img {
   width: 100%;
   max-width: 650px;
   max-height: 68vh;
@@ -106,84 +387,226 @@ input {
   <source src="https://raw.githubusercontent.com/nehalt314-oss/koty/023464f5fa13ec951d156690444dc276d04aba50/SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3" type="audio/mpeg">
 </audio>
 
-<!-- أول شاشة: الجواب -->
-<section id="letter" class="screen active">
+<!-- الهدية -->
+<section id="intro" class="screen active">
 
-  <img
-    src="file_0000000077b88210bf711b83134f22bf.png"
-    alt="جواب رأس السنة">
+  <div class="sparkle s1">✦</div>
+  <div class="sparkle s2">✦</div>
+  <div class="sparkle s3">✧</div>
+  <div class="sparkle s4">✦</div>
+
+  <div class="intro-title">Open your gift.</div>
+
+  <div class="intro-subtitle">
+    A little surprise made with love ♥
+  </div>
+
+  <div class="gift-scene">
+    <div class="gift">
+      <div class="gift-body"></div>
+      <div class="gift-lid"></div>
+      <div class="bow">
+        <div class="bow-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rose r1">♥</div>
+  <div class="rose r2">♥</div>
+
+  <button class="intro-button" onclick="goToCountdown()">
+    Open your gift ❤️
+  </button>
+</section>
+
+<!-- صورة البداية الجديدة -->
+<section id="openingPhoto" class="screen">
+
+  <img src="IMG_20261223_023743.jpg"
+       alt="Our special photo">
+
+</section>
+
+<!-- العداد -->
+<section id="countdown" class="screen">
+
+  <div class="count-card">
+    <div class="heart">❤️</div>
+
+    <h1>Happy New Year 2027</h1>
+
+    <div class="message">
+      فاضل شوية وتبدأ مفاجأتك يا حبيبي 🦕
+      <br>
+      مستنيين لحظة حلوة مع بعض ♥️
+    </div>
+
+    <div class="timer-box">
+      <div class="time-unit">
+        <strong id="days">00</strong>
+        <span>يوم</span>
+      </div>
+
+      <div class="time-unit">
+        <strong id="hours">00</strong>
+        <span>ساعة</span>
+      </div>
+
+      <div class="time-unit">
+        <strong id="minutes">00</strong>
+        <span>دقيقة</span>
+      </div>
+
+      <div class="time-unit">
+        <strong id="seconds">00</strong>
+        <span>ثانية</span>
+      </div>
+    </div>
+
+    <div class="bottom-text">
+      كل سنة وانت حبيبي ❤️
+      <br>
+      استنى اللحظة الحلوة...
+    </div>
+  </div>
+</section>
+
+<!-- الجواب -->
+<section id="letter" class="screen">
+
+  <img src="file_0000000077b88210bf711b83134f22bf.png"
+       alt="جواب رأس السنة">
 
   <button onclick="showScreen('password')">
     كمّل المفاجأة ❤️
   </button>
-
 </section>
 
-<!-- شاشة الباسورد -->
+<!-- الباسورد -->
 <section id="password" class="screen">
 
-  <img
-    src="file_000000000d048210a00d41dbf110da0f.png"
-    alt="شاشة الباسورد">
+  <img src="file_000000000d048210a00d41dbf110da0f.png"
+       alt="شاشة الباسورد">
 
-  <input
-    id="pass"
+  <input id="pass"
     type="password"
     inputmode="numeric"
     maxlength="6"
     placeholder="Password"
     autocomplete="off">
 
-  <button onclick="checkPassword()">
-    افتح المفاجأة ❤️
-  </button>
+  <button onclick="checkPassword()">افتح المفاجأة ❤️</button>
 
   <div id="error"></div>
 
-  <p>
-    السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕
-  </p>
-
+  <p>السنة اتغيرت بس الشخص اللي قلبي اختاره لسه هو انت♥️🦕</p>
 </section>
 
-<!-- شاشة الفيديو -->
+<!-- الفيديو -->
 <section id="videoScreen" class="screen">
 
   <video id="finalVideo" controls playsinline>
     <source src="VID_20261220233054.mp4" type="video/mp4">
     المتصفح لا يدعم تشغيل الفيديو.
   </video>
-
 </section>
 
 <script>
+
+const targetDate =
+  new Date("2027-01-01T00:00:00+02:00").getTime();
 
 const music = document.getElementById("music");
 const passwordInput = document.getElementById("pass");
 const errorMessage = document.getElementById("error");
 const finalVideo = document.getElementById("finalVideo");
 
+let countdownInterval;
+let openingTimer;
+
 /* تغيير الشاشة */
 function showScreen(id) {
-
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
   document.getElementById(id).classList.add("active");
-
 }
 
 /* تشغيل الأغنية */
 function startMusic() {
-
   music.volume = 1;
   music.muted = false;
 
   if (music.paused) {
-    music.play().catch(() => {});
+    music.play().catch(error => {
+      console.log("Music error:", error);
+    });
+  }
+}
+
+/* فتح الهدية ثم الصورة ثم العداد */
+function goToCountdown() {
+
+  startMusic();
+
+  clearTimeout(openingTimer);
+
+  showScreen("openingPhoto");
+
+  openingTimer = setTimeout(() => {
+
+    if (Date.now() >= targetDate) {
+      showScreen("letter");
+    } else {
+      showScreen("countdown");
+      updateCountdown();
+
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+  }, 3500);
+}
+
+/* تحديث العداد */
+function updateCountdown() {
+
+  const difference = targetDate - Date.now();
+
+  if (difference <= 0) {
+    clearInterval(countdownInterval);
+    showScreen("letter");
+    return;
   }
 
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
 }
 
 /* التحقق من الباسورد */
@@ -194,38 +617,32 @@ function checkPassword() {
   if (enteredPassword === "172023") {
 
     errorMessage.textContent = "";
-
     showScreen("videoScreen");
 
-    startMusic();
-
     finalVideo.currentTime = 0;
-
     finalVideo.play().catch(() => {});
 
   } else {
 
     errorMessage.textContent = "يززززباله 😡";
-
     passwordInput.value = "";
-
     passwordInput.focus();
 
   }
-
 }
 
-/* الضغط على Enter */
 passwordInput.addEventListener("keydown", function(event) {
-
   if (event.key === "Enter") {
     checkPassword();
   }
-
 });
 
-/* بداية الصفحة: الجواب مباشرة */
-showScreen("letter");
+/* بدء الصفحة */
+if (Date.now() >= targetDate) {
+  showScreen("letter");
+} else {
+  showScreen("intro");
+}
 
 </script>
 
