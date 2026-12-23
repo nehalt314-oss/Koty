@@ -297,7 +297,7 @@ body {
 #openingPhoto img {
   width: 100%;
   max-width: 650px;
-  max-height: 80vh;
+  max-height: 75vh;
   object-fit: contain;
   border: 3px solid #f5d6bd;
   border-radius: 15px;
@@ -471,6 +471,7 @@ input {
 <body>
 
 <!-- MUSIC -->
+
 <audio id="music" loop preload="auto">
   <source
     src="https://raw.githubusercontent.com/nehalt314-oss/koty/023464f5fa13ec951d156690444dc276d04aba50/SALOMAA%20OR%20SALOKAA%F0%9F%A7%95%F0%9F%8F%BB%F0%9F%98%9C_s%20short%20video%20with%20%E2%99%AC%20original%20sound(MP3).mp3"
@@ -478,6 +479,7 @@ input {
 </audio>
 
 <!-- GIFT INTRO -->
+
 <section id="intro" class="screen active">
 
   <div class="sparkle s1">✦</div>
@@ -511,15 +513,21 @@ input {
 </section>
 
 <!-- OPENING PHOTO -->
+
 <section id="openingPhoto" class="screen">
 
   <img
     src="IMG_20261223_023743.jpg"
     alt="Our special photo">
 
+  <button onclick="showCountdown()">
+    Continue ❤️
+  </button>
+
 </section>
 
 <!-- COUNTDOWN -->
+
 <section id="countdown" class="screen">
 
   <div class="count-card">
@@ -569,6 +577,7 @@ input {
 </section>
 
 <!-- LETTER -->
+
 <section id="letter" class="screen">
 
   <img
@@ -582,6 +591,7 @@ input {
 </section>
 
 <!-- PASSWORD -->
+
 <section id="password" class="screen">
 
   <img
@@ -609,6 +619,7 @@ input {
 </section>
 
 <!-- FINAL VIDEO -->
+
 <section id="videoScreen" class="screen">
 
   <video id="finalVideo" controls playsinline>
@@ -635,7 +646,6 @@ const errorMessage = document.getElementById("error");
 const finalVideo = document.getElementById("finalVideo");
 
 let countdownInterval;
-let openingTimer;
 
 /* CHANGE SCREEN */
 
@@ -666,38 +676,40 @@ function startMusic() {
 
 }
 
-/* OPEN GIFT -> PHOTO -> COUNTDOWN */
+/* OPEN GIFT AND SHOW PHOTO */
 
 function goToCountdown() {
 
   startMusic();
 
-  clearTimeout(openingTimer);
-
   showScreen("openingPhoto");
 
-  openingTimer = setTimeout(() => {
+}
 
-    if (Date.now() >= targetDate) {
+/* PHOTO TO COUNTDOWN */
 
-      showScreen("letter");
+function showCountdown() {
 
-    } else {
+  if (Date.now() >= targetDate) {
 
-      showScreen("countdown");
+    clearInterval(countdownInterval);
 
-      updateCountdown();
+    showScreen("letter");
 
-      clearInterval(countdownInterval);
+  } else {
 
-      countdownInterval = setInterval(
-        updateCountdown,
-        1000
-      );
+    showScreen("countdown");
 
-    }
+    updateCountdown();
 
-  }, 3500);
+    clearInterval(countdownInterval);
+
+    countdownInterval = setInterval(
+      updateCountdown,
+      1000
+    );
+
+  }
 
 }
 
